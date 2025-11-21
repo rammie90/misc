@@ -32,5 +32,8 @@ switch ($hostname) {
     }
 }
 
+$command="ssh -Y ${user}@${hostip} -p $p"
+
 Write-Host "[INFO] acess <$($hostip)> as <$($user)>"
-ssh -p $p $user@$hostip
+Write-Host $command
+Invoke-Expression $command
