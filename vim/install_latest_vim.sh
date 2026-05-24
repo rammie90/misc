@@ -7,10 +7,15 @@ pushd .
 # install dependent pacakges
 # --------------------------------------------------
 sudo apt update
-sudo apt install -y build-essential libssl-dev zlib1g-dev \
+PACKAGES="build-essential libssl-dev zlib1g-dev \
     libncurses5-dev libncursesw5-dev lib readline-dev libsqlite3-dev \
     libgdbm-dev libdb5.3-dev libbz2-dev libexpat1-dev liblzma-dev \
-    libffi-dev uuid-dev tk-dev wget
+    libffi-dev uuid-dev tk-dev wget"
+AVAILABLE=$(for pkg in $PACKAGES; do
+    apt-cache show "$pkg" &>/dev/null && echo "$pkg"
+done)
+
+sudo apt install -y $AVAILABLE
 
 # --------------------------------------------------
 # install python-3.12 for vim at shared location
